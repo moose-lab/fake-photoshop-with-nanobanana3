@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #141311;
+    color: #eae5dc;
+  }
+
+  /* Custom refined studio scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1a1815;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #38342d;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4e493f;
+  }
+}
+
+.studio-checkerboard {
+  background-color: #24221e;
+  background-image:
+    linear-gradient(45deg, #2f2c27 25%, transparent 25%),
+    linear-gradient(-45deg, #2f2c27 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2f2c27 75%),
+    linear-gradient(-45deg, transparent 75%, #2f2c27 75%);
+  background-size: 12px 12px;
+  background-position:
+    0 0,
+    0 6px,
+    6px -6px,
+    -6px 0;
+}
+
+.studio-checkerboard-sm {
+  background-color: #24221e;
+  background-image:
+    linear-gradient(45deg, #322f29 25%, transparent 25%),
+    linear-gradient(-45deg, #322f29 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #322f29 75%),
+    linear-gradient(-45deg, transparent 75%, #322f29 75%);
+  background-size: 8px 8px;
+  background-position:
+    0 0,
+    0 4px,
+    4px -4px,
+    -4px 0;
+}
+
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: #3a362f;
+}
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 11px;
+  width: 11px;
+  border-radius: 9999px;
+  background: #e5a93c;
+  border: 1.5px solid #141311;
+  margin-top: -4px;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}

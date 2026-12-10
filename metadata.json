@@ -1,0 +1,6 @@
+{
+  "name": "ChromaLayer Studio",
+  "description": "Browser-based multi-layer image editor powered by Nano Banana 3: split any flat photo into 5 editable RGBA layers, drag foreground objects to reveal inpainted backgrounds, paint binary masks, and export real PSD files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
