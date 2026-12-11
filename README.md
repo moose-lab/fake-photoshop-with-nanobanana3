@@ -14,6 +14,20 @@ Turn any flat raster photograph into an editable multi-layer `.psd` document dir
 
 ---
 
+## Live Smoke Test Screenshots (fal.ai `google/nano-banana-3/edit`)
+
+End-to-end live verification in Chromium against `https://queue.fal.run/google/nano-banana-3/edit` (`0` console errors):
+
+| Step | Milestone | Live Capture |
+| --- | --- | --- |
+| **1** | **Flat Single-Layer Input** (`tokyo-cafe-ao.jpg`, `1200 × 900px`, 1 layer) | ![Flat Tokyo Cafe](docs/screenshots/01_flat_tokyo_cafe.jpg) |
+| **2** | **Live 5-Layer RGBA Split** (`72.1s`, locked inpainted background + 4 transparent cutouts) | ![Live 5-Layer Split](docs/screenshots/02_live_fal_split_layers.jpg) |
+| **3** | **Drag Foreground & Expose Inpainted Background** (`Sage Commuter Bicycle` dragged to `X: 312, Y: -90`) | ![Drag Foreground Reveal BG](docs/screenshots/03_live_drag_foreground_reveal_bg.jpg) |
+| **4** | **Paint 1-Bit Binary Mask** (`4.4%` white edit region + real-time B/W mask channel preview) | ![Paint Binary Mask](docs/screenshots/04_live_fal_binary_mask_paint.jpg) |
+| **5** | **Live `mask_url` Hard-Mask Edit** (`19.0s`, sunflower stand + fairy lights added as non-destructive layer #6) | ![Live Binary Mask Edit](docs/screenshots/05_live_fal_binary_mask_edit.jpg) |
+
+---
+
 ## Project Architecture (Fork-Friendly)
 
 ```text
