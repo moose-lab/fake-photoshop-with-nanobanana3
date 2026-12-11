@@ -11,7 +11,7 @@ import type {
   MaskBounds,
   NanoBananaAspectRatio,
   StudioLayer,
-} from './nanoBananaTypes';
+} from './nanoBananaTypes.ts';
 
 const ASPECT_RATIO_CATALOG: ReadonlyArray<{
   label: NanoBananaAspectRatio;

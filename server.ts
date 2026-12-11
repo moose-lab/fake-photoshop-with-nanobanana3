@@ -3,7 +3,7 @@ import express, { type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NanoBananaApiError, NanoBananaServerClient } from './src/sdk/nanoBananaServer';
+import { NanoBananaApiError, NanoBananaServerClient } from './src/sdk/nanoBananaServer.ts';
 import type {
   DecomposeRequest,
   LayerSpec,
@@ -11,7 +11,7 @@ import type {
   NanoBananaAspectRatio,
   NanoBananaImageSize,
   SupportedImageMimeType,
-} from './src/sdk/nanoBananaTypes';
+} from './src/sdk/nanoBananaTypes.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -76,13 +76,21 @@ async function createApp() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '25mb' }));
 
-  const getClient = () => new NanoBananaServerClient(process.env.GEMINI_API_KEY);
+  const getClient = () =>
+    new NanoBananaServerClient({
+      falKey: process.env.FAL_KEY,
+      geminiApiKey: process.env.GEMINI_API_KEY,
+    });
 
   app.get('/api/nano-banana/status', (_req: Request, res: Response) => {
     const client = getClient();
     res.json({
-      model: 'gemini-nano-banana-3',
-      apiVersion: 'v1beta',
+      model:
+        client.activeProvider === 'fal'
+          ? 'google/nano-banana-3/edit'
+          : 'gemini-nano-banana-3',
+      provider: client.activeProvider,
+      apiVersion: client.activeProvider === 'fal' ? 'fal-queue-v1' : 'v1beta',
       configured: client.isConfigured,
     });
   });
@@ -238,4 +246,7 @@ async function createApp() {
   });
 }
 
-createApp();
+createApp().catch((err) => {
+  console.error('Failed to start ChromaLayer Studio server:', err);
+  process.exit(1);
+});

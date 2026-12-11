@@ -64,9 +64,12 @@ export interface DecomposedLayerPayload {
   dataUrl: string;
 }
 
+export type NanoBananaProvider = 'fal' | 'gemini';
+
 export interface DecomposeResponse {
   interactionId: string | null;
-  model: 'gemini-nano-banana-3';
+  model: 'gemini-nano-banana-3' | 'google/nano-banana-3/edit';
+  provider: NanoBananaProvider;
   elapsedMs: number;
   layers: DecomposedLayerPayload[];
 }
@@ -90,7 +93,8 @@ export interface MaskEditRequest {
 
 export interface MaskEditResponse {
   interactionId: string | null;
-  model: 'gemini-nano-banana-3';
+  model: 'gemini-nano-banana-3' | 'google/nano-banana-3/edit';
+  provider: NanoBananaProvider;
   elapsedMs: number;
   mimeType: string;
   dataUrl: string;

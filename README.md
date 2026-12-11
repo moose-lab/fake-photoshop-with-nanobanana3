@@ -46,12 +46,13 @@ Turn any flat raster photograph into an editable multi-layer `.psd` document dir
    ```bash
    npm install
    ```
-2. Configure your own billing-enabled Gemini API key on the server (never expose `GEMINI_API_KEY` to client bundles):
+2. Configure **either** a fal.ai Nano Banana 3 key (`FAL_KEY`, endpoint `google/nano-banana-3/edit`) **or** a billing-enabled Gemini API key (`GEMINI_API_KEY`) on the server (never expose API keys to client bundles):
    ```bash
    cp .env.example .env
-   # Set GEMINI_API_KEY="your-paid-gemini-api-key"
+   # Option A (fal.ai):   FAL_KEY="your-fal-ai-api-key"
+   # Option B (Google):   GEMINI_API_KEY="your-paid-gemini-api-key"
    ```
-   > **Note on AI Studio hosting**: Add `GEMINI_API_KEY` in **Settings → Secrets**. All `gemini-nano-banana-3` calls stay strictly inside `server.ts`.
+   > **Note**: When `FAL_KEY` is set, `NanoBananaServerClient` routes decomposition (`limit_generations: false`) and binary mask edits (`mask_url`) to `https://queue.fal.run/google/nano-banana-3/edit` and converts returned media URLs server-side to avoid canvas CORS tainting. Otherwise it uses Google GenAI's `v1beta` Interactions API (`gemini-nano-banana-3`).
 3. Run unit tests & start the dev server on port `3000`:
    ```bash
    npm test
@@ -67,7 +68,10 @@ Turn any flat raster photograph into an editable multi-layer `.psd` document dir
 ```ts
 import { NanoBananaServerClient } from './src/sdk/nanoBananaServer';
 
-const nb3 = new NanoBananaServerClient(process.env.GEMINI_API_KEY);
+const nb3 = new NanoBananaServerClient({
+  falKey: process.env.FAL_KEY,
+  geminiApiKey: process.env.GEMINI_API_KEY,
+});
 
 const result = await nb3.decomposeLayers({
   imageBase64,

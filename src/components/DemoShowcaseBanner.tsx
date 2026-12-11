@@ -474,9 +474,9 @@ export function DemoShowcaseBanner({ onTryLive, onDismiss }: DemoShowcaseBannerP
           </div>
 
           <p className="text-xs text-[#9C9488]">
-            Powered by <span className="font-mono text-[#D8C7A5]">gemini-nano-banana-3</span>{' '}
-            Interactions API (<span className="font-mono text-[#D8C7A5]">v1beta</span>) ·
-            Drag the camera on the canvas below to test layer separation immediately.
+            Powered by <span className="font-mono text-[#D8C7A5]">Nano Banana 3</span>{' '}
+            (<span className="font-mono text-[#D8C7A5]">fal.ai</span> &amp; Gemini Interactions API) ·
+            Drag any foreground layer on the canvas below to test layer separation immediately.
           </p>
         </div>
 

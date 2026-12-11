@@ -27,8 +27,9 @@ export class NanoBananaClientError extends Error {
 }
 
 export interface NanoBananaStatus {
-  model: 'gemini-nano-banana-3';
-  apiVersion: 'v1beta';
+  model: 'gemini-nano-banana-3' | 'google/nano-banana-3/edit';
+  provider: 'fal' | 'gemini' | 'none';
+  apiVersion: string;
   configured: boolean;
 }
 

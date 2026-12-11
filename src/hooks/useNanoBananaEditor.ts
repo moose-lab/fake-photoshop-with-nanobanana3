@@ -660,7 +660,7 @@ export function useNanoBananaEditor() {
   const decomposeWithNanoBanana = useCallback(async () => {
     if (layers.length === 0 || isProcessing) return;
     setIsProcessing(true);
-    setProcessingLabel('Calling gemini-nano-banana-3 (v1beta) to split layers…');
+    setProcessingLabel('Calling Nano Banana 3 to split coordinate-locked layers…');
     setNotice(null);
 
     try {
@@ -681,7 +681,7 @@ export function useNanoBananaEditor() {
         name: item.name,
         kind: item.kind,
         visible: true,
-        locked: false,
+        locked: item.kind === 'background',
         opacity: 100,
         blendMode: 'source-over',
         x: 0,
@@ -693,7 +693,10 @@ export function useNanoBananaEditor() {
         interactionId: response.interactionId,
       }));
 
-      const topId = decomposedLayers[decomposedLayers.length - 1]?.id ?? null;
+      const preferredForeground =
+        [...decomposedLayers].reverse().find((l) => l.kind === 'foreground') ??
+        decomposedLayers[decomposedLayers.length - 1];
+      const topId = preferredForeground?.id ?? null;
       setLayers(decomposedLayers);
       setActiveLayerId(topId);
       setLastInteractionId(response.interactionId);
@@ -755,7 +758,7 @@ export function useNanoBananaEditor() {
       }
 
       setIsProcessing(true);
-      setProcessingLabel('Applying binary mask edit via gemini-nano-banana-3…');
+      setProcessingLabel('Applying 1-bit binary mask edit via Nano Banana 3…');
       setNotice(null);
 
       try {
